@@ -5,57 +5,90 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { AuthResponse } from "./models/api-types";
+export { AuthResponse } from "./models/api-types";
 export namespace Components {
-    interface MyComponent {
-        /**
-          * The first name
-         */
-        "first": string;
-        /**
-          * The last name
-         */
-        "last": string;
-        /**
-          * The middle name
-         */
-        "middle": string;
+    interface AdminPage {
+    }
+    interface AppRoot {
+    }
+    interface AuthPage {
+    }
+    interface BookingPage {
     }
 }
+export interface AuthPageCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAuthPageElement;
+}
 declare global {
-    interface HTMLMyComponentElement extends Components.MyComponent, HTMLStencilElement {
+    interface HTMLAdminPageElement extends Components.AdminPage, HTMLStencilElement {
     }
-    var HTMLMyComponentElement: {
-        prototype: HTMLMyComponentElement;
-        new (): HTMLMyComponentElement;
+    var HTMLAdminPageElement: {
+        prototype: HTMLAdminPageElement;
+        new (): HTMLAdminPageElement;
+    };
+    interface HTMLAppRootElement extends Components.AppRoot, HTMLStencilElement {
+    }
+    var HTMLAppRootElement: {
+        prototype: HTMLAppRootElement;
+        new (): HTMLAppRootElement;
+    };
+    interface HTMLAuthPageElementEventMap {
+        "loginSuccess": { role: 'ADMIN' | 'USER'; user: AuthResponse };
+    }
+    interface HTMLAuthPageElement extends Components.AuthPage, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAuthPageElementEventMap>(type: K, listener: (this: HTMLAuthPageElement, ev: AuthPageCustomEvent<HTMLAuthPageElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAuthPageElementEventMap>(type: K, listener: (this: HTMLAuthPageElement, ev: AuthPageCustomEvent<HTMLAuthPageElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAuthPageElement: {
+        prototype: HTMLAuthPageElement;
+        new (): HTMLAuthPageElement;
+    };
+    interface HTMLBookingPageElement extends Components.BookingPage, HTMLStencilElement {
+    }
+    var HTMLBookingPageElement: {
+        prototype: HTMLBookingPageElement;
+        new (): HTMLBookingPageElement;
     };
     interface HTMLElementTagNameMap {
-        "my-component": HTMLMyComponentElement;
+        "admin-page": HTMLAdminPageElement;
+        "app-root": HTMLAppRootElement;
+        "auth-page": HTMLAuthPageElement;
+        "booking-page": HTMLBookingPageElement;
     }
 }
 declare namespace LocalJSX {
-    interface MyComponent {
-        /**
-          * The first name
-         */
-        "first"?: string;
-        /**
-          * The last name
-         */
-        "last"?: string;
-        /**
-          * The middle name
-         */
-        "middle"?: string;
+    interface AdminPage {
+    }
+    interface AppRoot {
+    }
+    interface AuthPage {
+        "onLoginSuccess"?: (event: AuthPageCustomEvent<{ role: 'ADMIN' | 'USER'; user: AuthResponse }>) => void;
+    }
+    interface BookingPage {
     }
     interface IntrinsicElements {
-        "my-component": MyComponent;
+        "admin-page": AdminPage;
+        "app-root": AppRoot;
+        "auth-page": AuthPage;
+        "booking-page": BookingPage;
     }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            "my-component": LocalJSX.MyComponent & JSXBase.HTMLAttributes<HTMLMyComponentElement>;
+            "admin-page": LocalJSX.AdminPage & JSXBase.HTMLAttributes<HTMLAdminPageElement>;
+            "app-root": LocalJSX.AppRoot & JSXBase.HTMLAttributes<HTMLAppRootElement>;
+            "auth-page": LocalJSX.AuthPage & JSXBase.HTMLAttributes<HTMLAuthPageElement>;
+            "booking-page": LocalJSX.BookingPage & JSXBase.HTMLAttributes<HTMLBookingPageElement>;
         }
     }
 }
